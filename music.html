@@ -1,0 +1,1262 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090711">
+<meta name="description" content="Listen to instrumental music from AGP Bharat on the official AGP STUDIOS website.">
+
+<meta property="og:title" content="Music | AGP STUDIOS">
+<meta property="og:description" content="Discover instrumental music by AGP Bharat.">
+<meta property="og:image" content="assets/agp-studios-logo.webp">
+
+<link rel="icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+
+<title>Music | AGP STUDIOS</title>
+
+<style>
+
+/* =========================================
+   AGP BHARAT — COMPLETE LIGHT THEME FIX
+========================================= */
+
+/* Music intro */
+:root[data-theme="light"] .music-hero {
+  background:
+    radial-gradient(circle at 85% 20%,rgba(77,0,242,.12),transparent 35%),
+    linear-gradient(120deg,#eee7fa,#ffffff);
+  border-color: rgba(70,45,110,.16);
+}
+
+/* Music library container */
+:root[data-theme="light"] .music-library {
+  background: linear-gradient(145deg,#ffffff,#f0ebf8);
+  border-color: rgba(70,45,110,.16);
+}
+
+/* Individual music cards */
+:root[data-theme="light"] #trackGrid .music-track,
+:root[data-theme="light"] .track-card {
+  background: #ffffff;
+  border-color: rgba(70,45,110,.16);
+  color: #211832;
+}
+
+/* Track information */
+:root[data-theme="light"] .track-details h3,
+:root[data-theme="light"] .track-info h3 {
+  color: #211832;
+}
+
+:root[data-theme="light"] .track-details p,
+:root[data-theme="light"] .track-info p {
+  color: #716981;
+}
+
+/* Search box */
+:root[data-theme="light"] .library-search {
+  background: #ffffff;
+  border-color: rgba(70,45,110,.2);
+}
+
+:root[data-theme="light"] .library-search input {
+  color: #211832;
+}
+
+:root[data-theme="light"] .library-search input::placeholder {
+  color: #817890;
+}
+
+/* Empty library message */
+:root[data-theme="light"] .library-empty {
+  background: #f7f4fc;
+  border-color: rgba(70,45,110,.2);
+}
+
+:root[data-theme="light"] .library-empty h3 {
+  color: #211832;
+}
+
+/* Floating music player */
+:root[data-theme="light"] .agp-global-player {
+  background: rgba(255,255,255,.97);
+  border-color: rgba(77,0,242,.2);
+  box-shadow: 0 12px 45px rgba(50,30,90,.15);
+  color: #211832;
+}
+
+:root[data-theme="light"] .agp-global-title {
+  color: #211832;
+}
+
+:root[data-theme="light"] .agp-global-kicker {
+  color: #806000;
+}
+
+:root[data-theme="light"] .agp-global-times,
+:root[data-theme="light"] .agp-global-volume-wrap {
+  color: #716981;
+}
+
+:root[data-theme="light"] .agp-global-cover {
+  background: #eee9f8;
+}
+
+/* =========================================
+   SYSTEM MODE — LIGHT DEVICE
+========================================= */
+
+@media (prefers-color-scheme: light) {
+
+  :root:not([data-theme]) .music-hero {
+    background:
+      radial-gradient(circle at 85% 20%,rgba(77,0,242,.12),transparent 35%),
+      linear-gradient(120deg,#eee7fa,#ffffff);
+  }
+
+  :root:not([data-theme]) .music-library {
+    background: linear-gradient(145deg,#ffffff,#f0ebf8);
+  }
+
+  :root:not([data-theme]) #trackGrid .music-track,
+  :root:not([data-theme]) .track-card {
+    background: #ffffff;
+    color: #211832;
+  }
+
+  :root:not([data-theme]) .track-details h3,
+  :root:not([data-theme]) .track-info h3 {
+    color: #211832;
+  }
+
+  :root:not([data-theme]) .track-details p,
+  :root:not([data-theme]) .track-info p {
+    color: #716981;
+  }
+
+  :root:not([data-theme]) .library-search {
+    background: #ffffff;
+  }
+
+  :root:not([data-theme]) .library-search input {
+    color: #211832;
+  }
+
+  :root:not([data-theme]) .library-empty {
+    background: #f7f4fc;
+  }
+
+  :root:not([data-theme]) .agp-global-player {
+    background: rgba(255,255,255,.97);
+    border-color: rgba(77,0,242,.2);
+    box-shadow: 0 12px 45px rgba(50,30,90,.15);
+    color: #211832;
+  }
+
+  :root:not([data-theme]) .agp-global-title {
+    color: #211832;
+  }
+
+  :root:not([data-theme]) .agp-global-kicker {
+    color: #806000;
+  }
+
+  :root:not([data-theme]) .agp-global-times,
+  :root:not([data-theme]) .agp-global-volume-wrap {
+    color: #716981;
+  }
+}
+
+.track-card {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255,255,255,.025);
+  margin-bottom: 15px;
+}
+
+.track-info h3 {
+  margin: 10px 0 5px;
+}
+
+.track-info p {
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.track-card audio {
+  width: 100%;
+  height: 42px;
+}
+
+.music-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 45px;
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(77,0,242,.32),transparent 35%),
+    linear-gradient(120deg,#1d1235,#100c1b);
+}
+
+.music-hero h2 {
+  font-size: clamp(2rem,4vw,3.5rem);
+  margin-top: 18px;
+}
+
+.music-hero p {
+  max-width: 570px;
+  color: var(--muted);
+}
+
+.music-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.music-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.music-logo {
+  width: 180px;
+  height: 180px;
+  max-width: 35%;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 16px;
+  opacity: .9;
+  filter: drop-shadow(0 0 40px rgba(77,0,242,.3));
+}
+
+.music-library {
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg,#171222,#100c19);
+  border-radius: 22px;
+  padding: 30px;
+}
+
+.library-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.library-heading h2 {
+  margin: 0;
+}
+
+.library-empty {
+  text-align: center;
+  padding: 55px 20px;
+  border: 1px dashed rgba(190,166,255,.25);
+  border-radius: 17px;
+  background: rgba(255,255,255,.018);
+}
+
+.library-empty .music-symbol {
+  font-size: 48px;
+  color: #b99aff;
+  margin-bottom: 12px;
+}
+
+.library-empty h3 {
+  margin-bottom: 10px;
+}
+
+.library-empty p {
+  color: var(--muted);
+  max-width: 470px;
+  margin: auto;
+}
+
+.music-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: .85rem;
+  margin-top: 20px;
+}
+
+.music-note span:first-child {
+  color: var(--gold);
+  font-size: 20px;
+}
+
+@media(max-width:700px) {
+  .music-hero {
+    padding: 30px 25px;
+  }
+
+  .music-content {
+  flex-direction: column-reverse;
+  align-items: flex-start;
+}
+
+.music-logo {
+  width: 120px;
+  height: 120px;
+  max-width: 100%;
+}
+
+  .music-library {
+    padding: 20px;
+  }
+}
+
+/* AGP Bharat floating bottom player */
+.music-track audio {
+  display: none;
+}
+
+.agp-card-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 16px;
+  border: 1px solid rgba(212,170,0,.28);
+  border-radius: 999px;
+  background: linear-gradient(135deg,#4d00f2,#310096);
+  color: #fff;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.agp-card-play:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(77,0,242,.35);
+}
+
+.agp-card-play:focus-visible,
+.agp-global-play:focus-visible,
+.agp-global-progress:focus-visible,
+.agp-global-volume:focus-visible {
+  outline: 2px solid #d4aa00;
+  outline-offset: 3px;
+}
+
+.agp-global-player {
+  position: fixed;
+  z-index: 1000;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: 46px minmax(110px, 170px) 42px minmax(100px, 1fr) auto 90px;
+  align-items: center;
+  gap: 13px;
+  width: min(790px, calc(100% - 36px));
+  padding: 12px 18px;
+  border: 1px solid rgba(212,170,0,.28);
+  border-radius: 999px;
+  background: rgba(16,11,27,.94);
+  box-shadow: 0 12px 45px rgba(0,0,0,.48), 0 0 28px rgba(77,0,242,.15);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: #fff;
+}
+
+.agp-global-player[hidden] {
+  display: none;
+}
+
+.agp-global-cover {
+  display: block;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #241a35;
+}
+
+.agp-global-track-info {
+  min-width: 0;
+}
+
+.agp-global-kicker {
+  display: block;
+  margin-bottom: 3px;
+  color: #d4aa00;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.agp-global-title {
+  overflow: hidden;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agp-global-play {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#6b2cff,#3900a8);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.agp-global-play:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 18px rgba(77,0,242,.5);
+}
+
+.agp-global-progress-wrap {
+  min-width: 0;
+}
+
+.agp-global-progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin: 0;
+  accent-color: #d4aa00;
+  cursor: pointer;
+}
+
+.agp-global-times {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 5px;
+  color: #aaa2bd;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.agp-global-volume-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #c8bfd8;
+  font-size: 14px;
+}
+
+.agp-global-volume {
+  width: 68px;
+  accent-color: #d4aa00;
+  cursor: pointer;
+}
+
+@media(max-width:650px) {
+  .agp-global-player {
+    grid-template-columns: 40px minmax(0,1fr) 40px;
+    gap: 9px;
+    width: calc(100% - 22px);
+    padding: 10px 13px;
+    border-radius: 24px;
+  }
+
+  .agp-global-cover {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+
+  .agp-global-play {
+    width: 40px;
+    height: 40px;
+  }
+
+  .agp-global-progress-wrap {
+    grid-column: 1 / -1;
+  }
+
+  .agp-global-volume-wrap {
+    display: none;
+  }
+}
+
+@media(max-width:360px) {
+  .agp-global-player {
+    gap: 7px;
+    padding: 9px 11px;
+  }
+
+  .agp-global-title {
+    font-size: 12px;
+  }
+}
+
+/* AGP Bharat library: three tracks per row */
+#trackGrid.track-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+#trackGrid .music-track {
+  min-width: 0;
+  height: 100%;
+}
+
+@media (max-width: 800px) {
+  #trackGrid.track-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  #trackGrid.track-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Featured music release */
+.featured-track {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: center;
+  gap: 30px;
+  padding: 28px;
+  border: 1px solid rgba(212,170,0,.25);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 90% 20%,rgba(77,0,242,.25),transparent 45%),
+    linear-gradient(135deg,#1d1235,#100c1b);
+}
+
+.featured-cover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 17px;
+}
+
+.featured-content h2 {
+  margin: 12px 0;
+  font-size: clamp(1.5rem,3vw,2.3rem);
+}
+
+.featured-content p {
+  color: #b9b0ca;
+  margin-bottom: 20px;
+}
+
+@media(max-width:600px) {
+  .featured-track {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .featured-cover {
+    max-width: 220px;
+  }
+}
+
+</style>
+</head>
+
+<body data-page="music">
+
+<header class="site-header">
+  <div class="wrap nav">
+
+    <a class="brand" href="index.html">
+      <img src="assets/agp-icon-192.png" alt="AGP">
+      <span>AGP STUDIOS</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html" data-page="home">Home</a>
+      <a href="music.html" data-page="music">Music</a>
+      <a href="games.html" data-page="games">Games</a>
+      <a href="software.html" data-page="software">Software</a>
+      <a href="community.html" data-page="community">Community</a>
+      <a href="updates.html"
+   data-page="updates"
+   class="nav-icon-link"
+   aria-label="What's New"
+   title="What's New">🔔</a>
+    </nav>
+
+    <div class="nav-utilities" aria-label="Quick settings">
+      <a href="about.html" data-page="about"
+         class="utility-button"
+         aria-label="About AGP STUDIOS"
+         title="About">ⓘ</a>
+
+      <a href="settings.html" data-page="settings"
+         class="utility-button"
+         aria-label="Settings"
+         title="Settings">⚙</a>
+    </div>
+
+    <button class="menu-btn"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+      Menu ☰
+    </button>
+
+  </div>
+</header>
+
+<main>
+
+  <section class="page-hero wrap">
+    <span class="eyebrow">AGP BHARAT · MUSIC</span>
+
+    <h1>
+      Sound is part of the
+      <span class="gradient">experience.</span>
+    </h1>
+
+    <p class="lead">
+      Discover instrumental music created under AGP Bharat.
+      Every track has its own atmosphere, energy and story.
+    </p>
+
+    <div class="music-hero">
+  <div class="music-content">
+    <div class="music-details">
+      <span class="tag">AGP BHARAT</span>
+
+      <h2>Music without boundaries.</h2>
+
+      <p>
+        Welcome to the official AGP music collection.
+        Explore original instrumentals and listen directly
+        on the AGP STUDIOS website.
+      </p>
+
+      <div class="accent-line"></div>
+
+      <span class="small">Original music · Instrumentals · AGP</span>
+    </div>
+
+    <img
+      class="music-logo"
+      src="assets/agp-bharat-logo.webp"
+      alt="AGP Bharat logo">
+  </div>
+</div>
+
+  </section>
+
+ 
+<section class="section wrap">
+  <div class="featured-track">
+    <div class="featured-cover">
+      <img
+        src="assets/music/08-pack-the-car-2/cover.webp"
+        alt="PACK THE CAR TITLE TRACK 2.0 cover">
+    </div>
+
+    <div class="featured-content">
+      <span class="eyebrow">FEATURED RELEASE</span>
+      <h2>PACK THE CAR (TITLE TRACK 2.0)</h2>
+      <p>AGP Bharat · Original Instrumental</p>
+
+      <button id="featuredPlayButton" class="btn btn-primary">
+        ▶ Play featured track
+      </button>
+    </div>
+  </div>
+</section>
+
+
+<section class="section wrap">
+
+  <div class="library-heading">
+    <div>
+      <span class="eyebrow">THE COLLECTION</span>
+      <h2>Music library</h2>
+      <p class="small">Original music from AGP Bharat.</p>
+    </div>
+
+    <span class="status">8 tracks available</span>
+  </div>
+
+  <div class="music-library">
+
+    <div class="library-toolbar">
+      <div class="library-search">
+        <span>⌕</span>
+        <input
+          type="search"
+          id="musicSearch"
+          placeholder="Search tracks..."
+          aria-label="Search music tracks">
+      </div>
+
+      <span class="small">8 original releases</span>
+    </div>
+
+    <div class="track-grid" id="trackGrid">
+
+      <!-- TRACK 08 -->
+      <article class="music-track" data-title="PACK THE CAR TITLE TRACK 2.0">
+        <img
+          class="track-cover"
+          src="assets/music/08-pack-the-car-2/cover.webp"
+          alt="PACK THE CAR TITLE TRACK 2.0 cover artwork">
+
+        <div class="track-details">
+          <span class="track-label">AGP BHARAT · ORIGINAL</span>
+          <h3>PACK THE CAR (TITLE TRACK 2.0)</h3>
+          <p>AGP Bharat</p>
+        </div>
+
+        <audio controls preload="none" controlsList="nodownload">
+          <source src="assets/music/08-pack-the-car-2/audio.mp3" type="audio/mpeg">
+          <source src="assets/music/08-pack-the-car-2/audio.wav" type="audio/wav">
+        </audio>
+      </article>
+
+      <!-- TRACK 07 -->
+      <article class="music-track" data-title="PACK THE CAR TITLE TRACK">
+        <img
+          class="track-cover"
+          src="assets/music/07-pack-the-car/cover.webp"
+          alt="PACK THE CAR cover artwork">
+
+        <div class="track-details">
+          <span class="track-label">AGP BHARAT · ORIGINAL</span>
+          <h3>PACK THE CAR (TITLE TRACK)</h3>
+          <p>AGP Bharat</p>
+        </div>
+
+        <audio controls preload="none" controlsList="nodownload">
+          <source src="assets/music/07-pack-the-car/audio.mp3" type="audio/mpeg">
+          <source src="assets/music/07-pack-the-car/audio.wav" type="audio/wav">
+        </audio>
+      </article>
+
+      <!-- TRACK 06 -->
+      <article class="music-track" data-title="Modern Hiphop">
+        <img
+          class="track-cover"
+          src="assets/music/06-modern-hiphop/cover.webp"
+          alt="Modern Hiphop cover artwork">
+
+        <div class="track-details">
+          <span class="track-label">AGP BHARAT · ORIGINAL</span>
+          <h3>Modern Hiphop</h3>
+          <p>AGP Bharat</p>
+        </div>
+
+        <audio controls preload="none" controlsList="nodownload">
+          <source src="assets/music/06-modern-hiphop/audio.mp3" type="audio/mpeg">
+          <source src="assets/music/06-modern-hiphop/audio.wav" type="audio/wav">
+        </audio>
+      </article>
+
+      <!-- TRACK 05 -->
+      <article class="music-track" data-title="Maze Go to the End">
+        <img
+          class="track-cover"
+          src="assets/music/05-maze-go-to-the-end/cover.webp"
+          alt="Maze Go to the End cover artwork">
+
+        <div class="track-details">
+          <span class="track-label">AGP BHARAT · ORIGINAL</span>
+          <h3>Maze_Go to the End</h3>
+          <p>AGP Bharat</p>
+        </div>
+
+        <audio controls preload="none" controlsList="nodownload">
+          <source src="assets/music/05-maze-go-to-the-end/audio.mp3" type="audio/mpeg">
+          <source src="assets/music/05-maze-go-to-the-end/audio.wav" type="audio/wav">
+        </audio>
+      </article>
+
+      <!-- TRACK 04 -->
+      <article class="music-track" data-title="Valentunes">
+        <img
+          class="track-cover"
+          src="assets/music/04-valentunes/cover.webp"
+          alt="Valentunes cover artwork">
+
+        <div class="track-details">
+          <span class="track-label">AGP BHARAT · ORIGINAL</span>
+          <h3>Valentunes</h3>
+          <p>AGP Bharat</p>
+        </div>
+
+        <audio controls preload="none" controlsList="nodownload">
+          <source src="assets/music/04-valentunes/audio.mp3" type="audio/mpeg">
+          <source src="assets/music/04-valentunes/audio.wav" type="audio/wav">
+        </audio>
+      </article>
+
+      <!-- TRACK 03 -->
+      <article class="music-track" data-title="Xmas Jam">
+        <img
+          class="track-cover"
+          src="assets/music/03-xmas-jam/cover.webp"
+          alt="Xmas Jam cover artwork">
+
+        <div class="track-details">
+          <span class="track-label">AGP BHARAT · ORIGINAL</span>
+          <h3>Xmas Jam</h3>
+          <p>AGP Bharat</p>
+        </div>
+
+        <audio controls preload="none" controlsList="nodownload">
+          <source src="assets/music/03-xmas-jam/audio.mp3" type="audio/mpeg">
+          <source src="assets/music/03-xmas-jam/audio.wav" type="audio/wav">
+        </audio>
+      </article>
+
+      <!-- TRACK 02 -->
+      <article class="music-track" data-title="2 Step Slowed">
+        <img
+          class="track-cover"
+          src="assets/music/02-2-step-slowed/cover.webp"
+          alt="2 Step Slowed cover artwork">
+
+        <div class="track-details">
+          <span class="track-label">AGP BHARAT · ORIGINAL</span>
+          <h3>2 Step (Slowed)</h3>
+          <p>AGP Bharat</p>
+        </div>
+
+        <audio controls preload="none" controlsList="nodownload">
+          <source src="assets/music/02-2-step-slowed/audio.mp3" type="audio/mpeg">
+          <source src="assets/music/02-2-step-slowed/audio.wav" type="audio/wav">
+        </audio>
+      </article>
+
+      <!-- TRACK 01 -->
+      <article class="music-track" data-title="2 Step">
+        <img
+          class="track-cover"
+          src="assets/music/01-2-step/cover.webp"
+          alt="2 Step cover artwork">
+
+        <div class="track-details">
+          <span class="track-label">AGP BHARAT · ORIGINAL</span>
+          <h3>2 Step</h3>
+          <p>AGP Bharat</p>
+        </div>
+
+        <audio controls preload="none" controlsList="nodownload">
+          <source src="assets/music/01-2-step/audio.mp3" type="audio/mpeg">
+          <source src="assets/music/01-2-step/audio.wav" type="audio/wav">
+          Your browser does not support audio playback.
+        </audio>
+      </article>
+
+    </div>
+
+    <p id="noTracksFound" class="no-tracks" hidden>
+      No matching tracks found.
+    </p>
+
+    <div class="music-note">
+      <span>♪</span>
+      <span>Original music by AGP Bharat.</span>
+    </div>
+
+  </div>
+
+</section>
+
+  <section class="section wrap">
+
+    <div class="feature">
+
+      <div class="feature-panel">
+        <span class="eyebrow">THE MUSIC BRAND</span>
+        <h2>AGP Bharat</h2>
+
+        <p>
+          The music identity behind AGP's instrumental creations.
+          New sounds and musical projects are part of the journey.
+        </p>
+
+        <a
+          class="btn btn-secondary"
+          href="https://www.youtube.com/@AGP_BHARAT_OFFICIAL"
+          target="_blank"
+          rel="noopener">
+          Visit YouTube channel ↗
+        </a>
+      </div>
+
+      <div class="feature-panel">
+        <span class="eyebrow">DISCOVER MORE</span>
+        <h2>Explore AGP.</h2>
+
+        <p>
+          Music is one part of AGP STUDIOS.
+          Discover its games, software projects and community too.
+        </p>
+
+        <a class="btn btn-primary" href="index.html">
+          Explore AGP STUDIOS ↗
+        </a>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+
+    <div class="footer-main">
+
+      <!-- BRAND -->
+      <div class="footer-brand">
+        <strong>AGP STUDIOS</strong>
+        <p>
+          A creative studio by AGP, bringing together
+          music production, game development,
+          software projects, and communities.
+        </p>
+        <span class="footer-tagline">
+          Creating · Developing · Connecting
+        </span>
+      </div>
+
+      <!-- MUSIC -->
+      <div class="footer-column">
+        <h3>🎵 Music</h3>
+        <a href="https://www.youtube.com/@AGP_BHARAT_OFFICIAL" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.bandlab.com/agp_studios" target="_blank" rel="noopener">BandLab</a>
+        <a href="https://soundcloud.com/agp-studios" target="_blank" rel="noopener">SoundCloud</a>
+        <a href="https://audiomack.com/agp-studios" target="_blank" rel="noopener">Audiomack</a>
+        <a href="https://scratch.mit.edu/projects/1334505639" target="_blank" rel="noopener">Scratch Player</a>
+      </div>
+
+      <!-- GAMES & PROJECTS -->
+      <div class="footer-column">
+        <h3>🎮 Games & Projects</h3>
+        <a href="https://www.youtube.com/@AGP_STUDIOS_YT" target="_blank" rel="noopener">AGP Games YouTube</a>
+        <a href="https://scratch.mit.edu/users/AGP_GAMES/" target="_blank" rel="noopener">Scratch</a>
+        <a href="https://penguinmod.com/profile?user=agp_studios" target="_blank" rel="noopener">PenguinMod</a>
+        <a href="https://github.com/agp-studios/Frame-OS" target="_blank" rel="noopener">Frame OS</a>
+      </div>
+
+      <!-- SOCIAL -->
+      <div class="footer-column">
+        <h3>🌐 Social Media</h3>
+        <a href="https://www.facebook.com/AGP.co/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/agp.studios" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.threads.com/@agp.studios" target="_blank" rel="noopener">Threads</a>
+        <a href="https://x.com/AGPOFFICIAL2025" target="_blank" rel="noopener">X</a>
+        <a href="https://www.reddit.com/user/agp_studios/" target="_blank" rel="noopener">Reddit</a>
+        <a href="https://www.whatsapp.com/channel/AGP" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://t.me/AGP_STUDIOS" target="_blank" rel="noopener">Telegram</a>
+      </div>
+
+      <!-- COMMUNITY -->
+      <div class="footer-column">
+        <h3>💬 Communities</h3>
+        <a href="https://discord.com/invite/eGPRJwZ9na" target="_blank" rel="noopener">AGP STUDIOS Discord</a>
+        <a href="https://discord.gg/49w6WVWQPP" target="_blank" rel="noopener">MUSIC ONLY Discord</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span data-year></span> AGP. All rights reserved.</span>
+      <span>Made with ❤️ by AGP</span>
+      <a href="https://linktr.ee/AGP_STUDIOS" target="_blank" rel="noopener">All AGP Links ↗</a>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const search = document.getElementById("musicSearch");
+  const trackCards = Array.from(document.querySelectorAll(".music-track"));
+  const emptyMessage = document.getElementById("noTracksFound");
+  const audioPlayers = [];
+
+  // Track search
+  if (search) {
+    search.addEventListener("input", function () {
+      const query = search.value.toLowerCase().trim();
+      let visibleCount = 0;
+
+      trackCards.forEach(function (track) {
+        const title = (track.dataset.title || "").toLowerCase();
+        const visible = title.includes(query);
+        track.hidden = !visible;
+        if (visible) visibleCount++;
+      });
+
+
+
+      if (emptyMessage) emptyMessage.hidden = visibleCount !== 0;
+    });
+  }
+
+  function formatTime(seconds) {
+    if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
+    return minutes + ":" + String(remainingSeconds).padStart(2, "0");
+  }
+
+  // Create one shared floating player for the whole library.
+  const player = document.createElement("aside");
+  player.className = "agp-global-player";
+  player.hidden = true;
+  player.setAttribute("aria-label", "AGP Bharat music player");
+  player.innerHTML = `
+    <img class="agp-global-cover" alt="Now playing cover">
+    <div class="agp-global-track-info">
+      <span class="agp-global-kicker">Now playing · AGP Bharat</span>
+      <div class="agp-global-title">Choose a track</div>
+    </div>
+    <button class="agp-global-play" type="button" aria-label="Play">▶</button>
+    <div class="agp-global-progress-wrap">
+      <input class="agp-global-progress" type="range" min="0" max="1000" step="1" value="0" aria-label="Track progress">
+      <div class="agp-global-times"><span class="agp-global-current">0:00</span><span class="agp-global-duration">0:00</span></div>
+    </div>
+    <label class="agp-global-volume-wrap" aria-label="Volume">
+      <span aria-hidden="true">♪</span>
+      <input class="agp-global-volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+    </label>
+  `;
+  document.body.appendChild(player);
+
+  const cover = player.querySelector(".agp-global-cover");
+  const title = player.querySelector(".agp-global-title");
+  const playButton = player.querySelector(".agp-global-play");
+  const progress = player.querySelector(".agp-global-progress");
+  const currentTime = player.querySelector(".agp-global-current");
+  const duration = player.querySelector(".agp-global-duration");
+  const volume = player.querySelector(".agp-global-volume");
+let activeAudio = null;
+
+// Load saved AGP STUDIOS music volume (default: 70%)
+const volumeKey = "agp-studios-music-volume";
+const savedVolume = localStorage.getItem(volumeKey);
+
+const initialVolume = savedVolume === null
+  ? 0.7
+  : Math.min(1, Math.max(0, Number(savedVolume) / 100));
+
+volume.value = String(Number.isFinite(initialVolume) ? initialVolume : 0.7);
+
+  function updatePlayButton() {
+    const isPlaying = activeAudio && !activeAudio.paused && !activeAudio.ended;
+    playButton.textContent = isPlaying ? "Ⅱ" : "▶";
+    playButton.setAttribute("aria-label", isPlaying ? "Pause" : "Play");
+  }
+
+  function updateProgress() {
+    if (!activeAudio) return;
+    currentTime.textContent = formatTime(activeAudio.currentTime);
+
+    if (Number.isFinite(activeAudio.duration) && activeAudio.duration > 0) {
+      duration.textContent = formatTime(activeAudio.duration);
+      progress.value = String(Math.round((activeAudio.currentTime / activeAudio.duration) * 1000));
+    } else {
+      duration.textContent = "0:00";
+      progress.value = "0";
+    }
+  }
+
+  function selectTrack(audio, card, shouldPlay) {
+    if (activeAudio && activeAudio !== audio) activeAudio.pause();
+    activeAudio = audio;
+    audio.volume = Number(volume.value);
+    title.textContent = card.querySelector("h3")?.textContent.trim() || "AGP Bharat track";
+    cover.src = card.querySelector(".track-cover")?.src || "";
+    cover.alt = title.textContent + " cover artwork";
+    player.hidden = false;
+    document.body.classList.add("agp-player-visible");
+    updateProgress();
+    updatePlayButton();
+
+    if (shouldPlay && audio.paused) {
+      const playRequest = audio.play();
+      if (playRequest && typeof playRequest.catch === "function") {
+        playRequest.catch(function () { updatePlayButton(); });
+      }
+    }
+  }
+
+  // Add a simple track-selection button to each card.
+  trackCards.forEach(function (card) {
+    const audio = card.querySelector("audio");
+    if (!audio) return;
+
+    audio.removeAttribute("controls");
+    audio.preload = "metadata";
+    audio.volume = Number(volume.value);
+
+// Show track duration on the music card
+const durationLabel = document.createElement("span");
+durationLabel.className = "track-duration";
+durationLabel.textContent = "Loading duration...";
+
+durationLabel.style.display = "inline-block";
+durationLabel.style.marginTop = "6px";
+durationLabel.style.fontSize = "0.82rem";
+durationLabel.style.color = "var(--muted)";
+
+card.querySelector(".track-details")?.appendChild(durationLabel);
+
+function updateCardDuration() {
+  if (Number.isFinite(audio.duration) && audio.duration > 0) {
+    durationLabel.textContent = "◷ " + formatTime(audio.duration);
+  } else if (audio.error) {
+    durationLabel.textContent = "Duration unavailable";
+  }
+}
+    const cardButton = document.createElement("button");
+    cardButton.className = "agp-card-play";
+    cardButton.type = "button";
+    cardButton.textContent = "▶ Play track";
+    cardButton.addEventListener("click", function () {
+      selectTrack(audio, card, true);
+    });
+    audio.insertAdjacentElement("afterend", cardButton);
+
+    audio.addEventListener("play", function () {
+      audioPlayers.forEach(function (other) {
+        if (other.audio !== audio) other.audio.pause();
+      });
+      if (activeAudio !== audio) selectTrack(audio, card, false);
+      updatePlayButton();
+      cardButton.textContent = "Ⅱ Playing";
+    });
+
+    audio.addEventListener("pause", function () {
+      updatePlayButton();
+      cardButton.textContent = "▶ Play track";
+    });
+
+    audio.addEventListener("ended", function () {
+      audio.currentTime = 0;
+      updateProgress();
+      updatePlayButton();
+      cardButton.textContent = "▶ Play track";
+    });
+
+   audio.addEventListener("loadedmetadata", function () {
+  updateCardDuration();
+
+  if (activeAudio === audio) updateProgress();
+});
+   audio.addEventListener("durationchange", function () {
+  updateCardDuration();
+
+  if (activeAudio === audio) updateProgress();
+});
+if (audio.readyState >= 1) {
+  updateCardDuration();
+}
+    audio.addEventListener("timeupdate", function () {
+      if (activeAudio === audio) updateProgress();
+    });
+
+    audioPlayers.push({ audio: audio });
+  });
+
+  // Featured track playback
+  const featuredPlayButton = document.getElementById("featuredPlayButton");
+
+  if (featuredPlayButton) {
+    featuredPlayButton.addEventListener("click", function () {
+      const featuredCard = trackCards.find(function (card) {
+        return card.dataset.title === "PACK THE CAR TITLE TRACK 2.0";
+      });
+
+      const featuredAudio = featuredCard?.querySelector("audio");
+
+      if (featuredAudio) {
+        selectTrack(featuredAudio, featuredCard, true);
+      }
+    });
+  }
+
+  playButton.addEventListener("click", function () {
+    if (!activeAudio) return;
+    if (activeAudio.paused) {
+      const playRequest = activeAudio.play();
+      if (playRequest && typeof playRequest.catch === "function") {
+        playRequest.catch(function () { updatePlayButton(); });
+      }
+    } else {
+      activeAudio.pause();
+    }
+  });
+
+  progress.addEventListener("input", function () {
+    if (activeAudio && Number.isFinite(activeAudio.duration) && activeAudio.duration > 0) {
+      activeAudio.currentTime = (Number(progress.value) / 1000) * activeAudio.duration;
+      updateProgress();
+    }
+  });
+
+ volume.addEventListener("input", function () {
+  const newVolume = Number(volume.value);
+
+  // Update the active track
+  if (activeAudio) {
+    activeAudio.volume = newVolume;
+  }
+
+  // Update every track
+  audioPlayers.forEach(function (item) {
+    item.audio.volume = newVolume;
+  });
+
+  // Save preference as 0–100
+  localStorage.setItem(
+    volumeKey,
+    String(Math.round(newVolume * 100))
+  );
+});
+// Sync volume if changed in another AGP STUDIOS tab
+window.addEventListener("storage", function (event) {
+  if (event.key !== volumeKey || event.newValue === null) return;
+
+  const newVolume = Math.min(
+    1,
+    Math.max(0, Number(event.newValue) / 100)
+  );
+
+  if (!Number.isFinite(newVolume)) return;
+
+  volume.value = String(newVolume);
+
+  audioPlayers.forEach(function (item) {
+    item.audio.volume = newVolume;
+  });
+});
+});
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

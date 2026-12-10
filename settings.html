@@ -1,0 +1,374 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090711">
+<meta name="description" content="Manage your AGP STUDIOS website preferences.">
+<meta property="og:title" content="Settings | AGP STUDIOS">
+<meta property="og:description" content="Manage your AGP STUDIOS preferences.">
+<meta property="og:image" content="assets/agp-studios-logo.webp">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<title>Settings | AGP STUDIOS</title>
+
+<style>
+.settings-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
+  gap:20px;
+}
+.settings-card {
+  padding:24px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:18px;
+  background:linear-gradient(145deg, #171225, #100d1c);
+}
+.settings-card h2 { margin-top:0; }
+.settings-card p { opacity:.75; }
+.setting-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:15px 0;
+  border-bottom:1px solid rgba(255,255,255,.09);
+}
+.setting-row:last-child { border-bottom:0; }
+.setting-control {
+  max-width:180px;
+  width:100%;
+  padding:10px 12px;
+  border-radius:9px;
+  border:1px solid rgba(255,255,255,.2);
+  background:#171322;
+  color:inherit;
+  font:inherit;
+}
+.setting-control:focus-visible {
+  outline:2px solid #b58aff;
+  outline-offset:3px;
+}
+.settings-range { accent-color:#a879ff; }
+.settings-note { font-size:.85rem; opacity:.65; }
+.settings-action {
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:9px;
+  padding:10px 15px;
+  background:rgba(255,255,255,.08);
+  color:inherit;
+  font:inherit;
+}
+.settings-action:hover { background:rgba(255,255,255,.15); }
+#settingsStatus { min-height:1.5em; font-size:.9rem; color:#bda0ff; }
+
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after {
+  animation-duration:.01ms !important;
+  animation-iteration-count:1 !important;
+  scroll-behavior:auto !important;
+  transition-duration:.01ms !important;
+}
+
+
+/* Explicit Light mode */
+:root[data-theme="light"] .settings-card {
+  background: linear-gradient(145deg, #ffffff, #f1edf8);
+  border-color: rgba(40,30,60,.14);
+}
+
+:root[data-theme="light"] .setting-control {
+  background: #fff;
+  color: #211a2c;
+  border-color: rgba(40,30,60,.2);
+}
+
+:root[data-theme="light"] .settings-action {
+  background: rgba(40,30,60,.06);
+  border-color: rgba(40,30,60,.2);
+  color: #211a2c;
+}
+
+/* System mode: only use light styling on light devices */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .settings-card {
+    background: linear-gradient(145deg, #ffffff, #f1edf8);
+    border-color: rgba(40,30,60,.14);
+  }
+
+  :root:not([data-theme]) .setting-control {
+    background: #fff;
+    color: #211a2c;
+    border-color: rgba(40,30,60,.2);
+  }
+
+  :root:not([data-theme]) .settings-action {
+    background: rgba(40,30,60,.06);
+    border-color: rgba(40,30,60,.2);
+    color: #211a2c;
+  }
+}
+
+</style>
+</head>
+
+<body data-page="settings">
+<header class="site-header">
+  <div class="wrap nav">
+
+    <a class="brand" href="index.html">
+      <img src="assets/agp-icon-192.png" alt="AGP">
+      <span>AGP STUDIOS</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html" data-page="home">Home</a>
+      <a href="music.html" data-page="music">Music</a>
+      <a href="games.html" data-page="games">Games</a>
+      <a href="software.html" data-page="software">Software</a>
+      <a href="community.html" data-page="community">Community</a>
+      <a href="updates.html"
+   data-page="updates"
+   class="nav-icon-link"
+   aria-label="What's New"
+   title="What's New">🔔</a>
+    </nav>
+
+    <div class="nav-utilities" aria-label="Quick settings">
+      <a href="about.html" data-page="about"
+         class="utility-button"
+         aria-label="About AGP STUDIOS"
+         title="About">ⓘ</a>
+
+      <a href="settings.html" data-page="settings"
+         class="utility-button"
+         aria-label="Settings"
+         title="Settings">⚙</a>
+    </div>
+
+    <button class="menu-btn"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+      Menu ☰
+    </button>
+
+  </div>
+</header>
+
+<main>
+  <section class="page-hero wrap">
+    <span class="eyebrow">Personalise your experience</span>
+    <h1>AGP STUDIOS <span class="gradient">Settings.</span></h1>
+    <p class="lead">Manage your website appearance and preferences.</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="settings-grid">
+
+      <div class="settings-card">
+        <h2>🎨 Appearance</h2>
+        <p>Choose how AGP STUDIOS looks.</p>
+        <div class="setting-row">
+          <label for="themeSetting">Website theme</label>
+          <select class="setting-control" id="themeSetting">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+        <p class="settings-note">System follows your device's appearance setting.</p>
+      </div>
+
+      <div class="settings-card">
+        <h2>✨ Animations</h2>
+        <p>Control motion and transitions around the website.</p>
+        <div class="setting-row">
+          <label for="motionSetting">Motion effects</label>
+          <select class="setting-control" id="motionSetting">
+            <option value="full">Enabled</option>
+            <option value="reduced">Reduced</option>
+          </select>
+        </div>
+        <p class="settings-note">Reduced motion minimises animations and transitions.</p>
+      </div>
+
+      <div class="settings-card">
+        <h2>🎵 Music preferences</h2>
+        <p>Choose your preferred starting volume for music.</p>
+        <div class="setting-row">
+          <label for="volumeSetting">Preferred volume</label>
+          <strong><span id="volumeValue">70</span>%</strong>
+        </div>
+        <input class="settings-range" id="volumeSetting" type="range" min="0" max="100" value="70" style="width:100%">
+        <p class="settings-note">Saved as a preference. Player integration can be added to the music page.</p>
+      </div>
+
+      <div class="settings-card">
+        <h2>⚙️ Preferences</h2>
+        <p>Your settings are stored locally in this browser.</p>
+        <div class="setting-row">
+          <span>Storage</span>
+          <strong>Local device</strong>
+        </div>
+        <div class="setting-row">
+          <span>Reset preferences</span>
+          <button class="settings-action" id="resetSettings" type="button">Reset</button>
+        </div>
+        <p id="settingsStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="settings-card">
+        <h2>About</h2>
+        <p><strong>AGP STUDIOS</strong></p>
+        <p>Music · Games · Software · Community</p>
+        <p class="settings-note">Your creative space, connected.</p>
+        <a class="btn btn-secondary" href="about.html">About AGP STUDIOS</a>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+
+    <div class="footer-main">
+
+      <!-- BRAND -->
+      <div class="footer-brand">
+        <strong>AGP STUDIOS</strong>
+        <p>
+          A creative studio by AGP, bringing together
+          music production, game development,
+          software projects, and communities.
+        </p>
+        <span class="footer-tagline">
+          Creating · Developing · Connecting
+        </span>
+      </div>
+
+      <!-- MUSIC -->
+      <div class="footer-column">
+        <h3>🎵 Music</h3>
+        <a href="https://www.youtube.com/@AGP_BHARAT_OFFICIAL" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.bandlab.com/agp_studios" target="_blank" rel="noopener">BandLab</a>
+        <a href="https://soundcloud.com/agp-studios" target="_blank" rel="noopener">SoundCloud</a>
+        <a href="https://audiomack.com/agp-studios" target="_blank" rel="noopener">Audiomack</a>
+        <a href="https://scratch.mit.edu/projects/1334505639" target="_blank" rel="noopener">Scratch Player</a>
+      </div>
+
+      <!-- GAMES & PROJECTS -->
+      <div class="footer-column">
+        <h3>🎮 Games & Projects</h3>
+        <a href="https://www.youtube.com/@AGP_STUDIOS_YT" target="_blank" rel="noopener">AGP Games YouTube</a>
+        <a href="https://scratch.mit.edu/users/AGP_GAMES/" target="_blank" rel="noopener">Scratch</a>
+        <a href="https://penguinmod.com/profile?user=agp_studios" target="_blank" rel="noopener">PenguinMod</a>
+        <a href="https://github.com/agp-studios/Frame-OS" target="_blank" rel="noopener">Frame OS</a>
+      </div>
+
+      <!-- SOCIAL -->
+      <div class="footer-column">
+        <h3>🌐 Social Media</h3>
+        <a href="https://www.facebook.com/AGP.co/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/agp.studios" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.threads.com/@agp.studios" target="_blank" rel="noopener">Threads</a>
+        <a href="https://x.com/AGPOFFICIAL2025" target="_blank" rel="noopener">X</a>
+        <a href="https://www.reddit.com/user/agp_studios/" target="_blank" rel="noopener">Reddit</a>
+        <a href="https://www.whatsapp.com/channel/AGP" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://t.me/AGP_STUDIOS" target="_blank" rel="noopener">Telegram</a>
+      </div>
+
+      <!-- COMMUNITY -->
+      <div class="footer-column">
+        <h3>💬 Communities</h3>
+        <a href="https://discord.com/invite/eGPRJwZ9na" target="_blank" rel="noopener">AGP STUDIOS Discord</a>
+        <a href="https://discord.gg/49w6WVWQPP" target="_blank" rel="noopener">MUSIC ONLY Discord</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span data-year></span> AGP. All rights reserved.</span>
+      <span>Made with ❤️ by AGP</span>
+      <a href="https://linktr.ee/AGP_STUDIOS" target="_blank" rel="noopener">All AGP Links ↗</a>
+    </div>
+
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+(() => {
+  const themeKey = 'agp-studios-theme';
+  const motionKey = 'agp-studios-motion';
+  const volumeKey = 'agp-studios-music-volume';
+
+  const theme = document.getElementById('themeSetting');
+  const motion = document.getElementById('motionSetting');
+  const volume = document.getElementById('volumeSetting');
+  const volumeValue = document.getElementById('volumeValue');
+  const status = document.getElementById('settingsStatus');
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(value) {
+    if (value === 'system') {
+      document.documentElement.removeAttribute('data-theme');
+    } else {
+      document.documentElement.setAttribute('data-theme', value);
+    }
+
+    if (metaTheme) {
+      const isLight = value === 'light' ||
+        (value === 'system' && window.matchMedia('(prefers-color-scheme: light)').matches);
+      metaTheme.content = isLight ? '#f6f4fb' : '#090711';
+    }
+  }
+
+  theme.value = localStorage.getItem(themeKey) || 'system';
+  motion.value = localStorage.getItem(motionKey) || 'full';
+  volume.value = localStorage.getItem(volumeKey) || '70';
+  volumeValue.textContent = volume.value;
+
+  applyTheme(theme.value);
+  document.documentElement.setAttribute('data-motion', motion.value);
+
+  theme.addEventListener('change', () => {
+    localStorage.setItem(themeKey, theme.value);
+    applyTheme(theme.value);
+    status.textContent = 'Theme preference saved.';
+  });
+
+  motion.addEventListener('change', () => {
+    localStorage.setItem(motionKey, motion.value);
+    document.documentElement.setAttribute('data-motion', motion.value);
+    status.textContent = 'Animation preference saved.';
+  });
+
+  volume.addEventListener('input', () => {
+    volumeValue.textContent = volume.value;
+    localStorage.setItem(volumeKey, volume.value);
+    status.textContent = 'Music volume preference saved.';
+  });
+
+  document.getElementById('resetSettings').addEventListener('click', () => {
+    localStorage.removeItem(themeKey);
+    localStorage.removeItem(motionKey);
+    localStorage.removeItem(volumeKey);
+
+    theme.value = 'system';
+    motion.value = 'full';
+    volume.value = '70';
+    volumeValue.textContent = '70';
+
+    applyTheme('system');
+    document.documentElement.setAttribute('data-motion', 'full');
+    status.textContent = 'Preferences reset to defaults.';
+  });
+})();
+</script>
+</body>
+</html>

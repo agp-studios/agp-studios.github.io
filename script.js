@@ -1,0 +1,367 @@
+
+/* =========================================
+   AGP STUDIOS — GLOBAL SCRIPT
+========================================= */
+
+/* MOBILE NAVIGATION */
+
+const menuButton = document.querySelector('.menu-btn');
+const nav = document.querySelector('.nav-links');
+
+if (menuButton && nav) {
+  menuButton.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+
+    menuButton.setAttribute(
+      'aria-expanded',
+      String(open)
+    );
+  });
+}
+
+/* ACTIVE NAVIGATION PAGE */
+
+const page = document.body.dataset.page;
+
+document.querySelectorAll('.nav-links a, .nav-utilities a').forEach(link => {
+  if (link.dataset.page === page) {
+    link.setAttribute('aria-current', 'page');
+  }
+});
+
+/* DYNAMIC COPYRIGHT YEAR */
+
+document.querySelectorAll('[data-year]').forEach(el => {
+  el.textContent = new Date().getFullYear();
+});
+
+/* =========================================
+   GLOBAL THEME SYSTEM
+   System → Light → Dark → System
+========================================= */
+
+const THEME_KEY = 'agp-studios-theme';
+
+const themes = ['system', 'light', 'dark'];
+
+const themeIcons = {
+  system: '◐',
+  light: '☀',
+  dark: '☾'
+};
+
+const themeNames = {
+  system: 'System',
+  light: 'Light',
+  dark: 'Dark'
+};
+
+const themeButton = document.createElement('button');
+
+themeButton.type = 'button';
+themeButton.className = 'theme-toggle';
+themeButton.setAttribute('aria-label', 'Change website theme');
+
+const mediaQuery = window.matchMedia(
+  '(prefers-color-scheme: light)'
+);
+
+let currentTheme = 'system';
+
+/* LOAD SAVED PREFERENCE */
+
+try {
+  const savedTheme = localStorage.getItem(THEME_KEY);
+
+  if (themes.includes(savedTheme)) {
+    currentTheme = savedTheme;
+  }
+} catch (error) {
+  console.warn('AGP theme preference could not be loaded.');
+}
+
+/* APPLY THEME */
+
+function applyTheme() {
+  const root = document.documentElement;
+
+  if (currentTheme === 'system') {
+    root.removeAttribute('data-theme');
+  } else {
+    root.setAttribute('data-theme', currentTheme);
+  }
+
+  const effectiveTheme =
+    currentTheme === 'system'
+      ? (mediaQuery.matches ? 'light' : 'dark')
+      : currentTheme;
+
+  themeButton.textContent = themeIcons[effectiveTheme];
+
+  themeButton.title =
+    `Theme: ${themeNames[currentTheme]} (click to change)`;
+
+  themeButton.setAttribute(
+    'aria-label',
+    `Current theme: ${themeNames[currentTheme]}. Click to switch theme.`
+  );
+
+  /* Update browser theme color */
+
+  const themeColor = document.querySelector(
+    'meta[name="theme-color"]'
+  );
+
+  if (themeColor) {
+    themeColor.content =
+      effectiveTheme === 'light' ? '#f6f4fb' : '#090711';
+  }
+}
+
+/* SAVE PREFERENCE */
+
+function saveTheme() {
+  try {
+    localStorage.setItem(THEME_KEY, currentTheme);
+  } catch (error) {
+    console.warn('AGP theme preference could not be saved.');
+  }
+}
+
+/* CYCLE THROUGH THEMES */
+
+themeButton.addEventListener('click', () => {
+  const currentIndex = themes.indexOf(currentTheme);
+
+  currentTheme = themes[
+    (currentIndex + 1) % themes.length
+  ];
+
+  saveTheme();
+  applyTheme();
+});
+
+/* ADD THEME BUTTON TO UTILITY PILL */
+
+const navUtilities = document.querySelector('.nav-utilities');
+
+if (navUtilities) {
+  navUtilities.appendChild(themeButton);
+}
+
+/* FOLLOW SYSTEM CHANGES AUTOMATICALLY */
+
+function handleSystemThemeChange() {
+  if (currentTheme === 'system') {
+    applyTheme();
+  }
+}
+
+if (mediaQuery.addEventListener) {
+  mediaQuery.addEventListener(
+    'change',
+    handleSystemThemeChange
+  );
+} else {
+  mediaQuery.addListener(handleSystemThemeChange);
+}
+
+/* INITIALISE */
+
+applyTheme();
+
+/* =========================================
+   AGP STUDIOS — GLOBAL WEBSITE SEARCH
+========================================= */
+
+/* =========================================
+   AGP STUDIOS — GLOBAL WEBSITE SEARCH
+========================================= */
+
+const searchPages = [
+  {
+    url: 'index.html',
+    name: 'Home',
+    keywords: 'AGP STUDIOS creative studio music games software community Frame OS'
+  },
+  {
+    url: 'music.html',
+    name: 'Music',
+    keywords: 'AGP BHARAT instrumental music songs tracks releases audio player'
+  },
+  {
+    url: 'games.html',
+    name: 'Games',
+    keywords: 'AGP GAMES game development FPS 2D 3D horror gaming'
+  },
+  {
+    url: 'software.html',
+    name: 'Software',
+    keywords: 'Frame OS AGP software applications projects development'
+  },
+  {
+    url: 'community.html',
+    name: 'Community',
+    keywords: 'Discord social links community AGP STUDIOS'
+  },
+  {
+    url: 'about.html',
+    name: 'About',
+    keywords: 'about AGP STUDIOS creator information'
+  },
+  {
+    url: 'settings.html',
+    name: 'Settings',
+    keywords: 'theme light dark system volume motion preferences'
+  },
+  {
+    url: 'updates.html',
+    name: "What's New",
+    keywords: 'updates changelog announcements features fixes releases'
+  }
+];
+
+/* CREATE SEARCH BUTTON */
+
+const searchButton = document.createElement('button');
+
+searchButton.type = 'button';
+searchButton.className = 'search-toggle';
+searchButton.textContent = '⌕';
+searchButton.setAttribute('aria-label', 'Search website');
+searchButton.title = 'Search website (Ctrl + K)';
+
+if (navUtilities) {
+  navUtilities.insertBefore(
+    searchButton,
+    navUtilities.firstChild
+  );
+}
+
+/* CREATE SEARCH WINDOW */
+
+const searchOverlay = document.createElement('div');
+
+searchOverlay.className = 'search-overlay';
+searchOverlay.setAttribute('aria-hidden', 'true');
+
+searchOverlay.innerHTML = `
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Website search">
+    <div class="search-header">
+      <h2>Search AGP STUDIOS</h2>
+      <button type="button" class="search-close" aria-label="Close search">×</button>
+    </div>
+
+    <input
+      type="search"
+      class="search-input"
+      placeholder="Search music, games, software..."
+      autocomplete="off"
+    >
+
+    <div class="search-results"></div>
+  </div>
+`;
+
+document.body.appendChild(searchOverlay);
+
+/* GET SEARCH ELEMENTS */
+
+const searchClose = searchOverlay.querySelector('.search-close');
+const searchInput = searchOverlay.querySelector('.search-input');
+const searchResults = searchOverlay.querySelector('.search-results');
+
+/* SEARCH WEBSITE PAGES */
+
+function displaySearchResults(query) {
+  searchResults.replaceChildren();
+
+  if (!query.trim()) {
+    const message = document.createElement('p');
+    message.className = 'search-empty';
+    message.textContent = 'Start typing to search AGP STUDIOS.';
+    searchResults.appendChild(message);
+    return;
+  }
+
+  const words = query.toLowerCase().trim().split(/\s+/);
+
+  const matches = searchPages.filter(page => {
+    const searchable = (
+      page.name + ' ' + page.keywords
+    ).toLowerCase();
+
+    return words.every(word => searchable.includes(word));
+  });
+
+  if (!matches.length) {
+    const empty = document.createElement('p');
+    empty.className = 'search-empty';
+    empty.textContent = 'No results found. Try another search.';
+    searchResults.appendChild(empty);
+    return;
+  }
+
+  matches.forEach(page => {
+    const result = document.createElement('a');
+    result.className = 'search-result';
+    result.href = page.url;
+
+    const title = document.createElement('strong');
+    title.textContent = page.name;
+
+    const description = document.createElement('span');
+    description.textContent = page.keywords;
+
+    result.append(title, description);
+    searchResults.appendChild(result);
+  });
+}
+
+/* OPEN AND CLOSE SEARCH */
+
+function openSearch() {
+  searchOverlay.classList.add('active');
+  searchOverlay.setAttribute('aria-hidden', 'false');
+  searchInput.value = '';
+  displaySearchResults('');
+  searchInput.focus();
+}
+
+function closeSearch() {
+  searchOverlay.classList.remove('active');
+  searchOverlay.setAttribute('aria-hidden', 'true');
+  searchButton.focus();
+}
+
+searchButton.addEventListener('click', openSearch);
+searchClose.addEventListener('click', closeSearch);
+
+searchOverlay.addEventListener('click', event => {
+  if (event.target === searchOverlay) {
+    closeSearch();
+  }
+});
+
+searchInput.addEventListener('input', () => {
+  displaySearchResults(searchInput.value);
+});
+
+/* KEYBOARD SHORTCUTS */
+
+document.addEventListener('keydown', event => {
+  if (
+    (event.ctrlKey || event.metaKey) &&
+    event.key.toLowerCase() === 'k'
+  ) {
+    event.preventDefault();
+    openSearch();
+  }
+
+  if (
+    event.key === 'Escape' &&
+    searchOverlay.classList.contains('active')
+  ) {
+    closeSearch();
+  }
+});

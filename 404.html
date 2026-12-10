@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090711">
+  <meta name="description" content="Page not found — AGP STUDIOS.">
+
+  <title>404 — Page Not Found | AGP STUDIOS</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .error-page {
+      min-height: 75vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .error-content {
+      max-width: 650px;
+    }
+
+    .error-code {
+      font-size: clamp(100px, 22vw, 190px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -10px;
+      background: linear-gradient(135deg, #a78bfa, #6366f1);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 0 0 15px;
+    }
+
+    .error-content h1 {
+      font-size: clamp(26px, 5vw, 42px);
+      margin: 0 0 14px;
+    }
+
+    .error-content p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .error-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .error-button {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: var(--card);
+    }
+
+    .error-button.primary {
+      background: linear-gradient(135deg, #8b5cf6, #6366f1);
+      color: white;
+      border: none;
+    }
+
+    .error-button:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+
+<body data-page="404">
+
+  <main class="error-page">
+    <div class="error-content">
+
+      <div class="error-code">404</div>
+
+      <h1>Oops! Page not found.</h1>
+
+      <p>
+        Looks like you've wandered into an unknown part
+        of AGP STUDIOS. The page you're looking for
+        doesn't exist or may have been moved.
+      </p>
+
+      <div class="error-actions">
+        <a href="index.html" class="error-button primary">
+          ← Back to Home
+        </a>
+
+        <button class="error-button" onclick="history.back()">
+          Go Back
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
