@@ -69,14 +69,6 @@
 .update-card ul {
   padding-left: 22px;
 }
-
-.updates-empty {
-  text-align: center;
-  padding: 35px;
-  border: 1px dashed var(--line);
-  border-radius: 16px;
-  color: var(--muted);
-}
 </style>
 </head>
 
@@ -84,7 +76,6 @@
 
 <header class="site-header">
   <div class="wrap nav">
-
     <a class="brand" href="index.html">
       <img src="assets/agp-icon-192.png" alt="AGP">
       <span>AGP STUDIOS</span>
@@ -97,10 +88,10 @@
       <a href="software.html" data-page="software">Software</a>
       <a href="community.html" data-page="community">Community</a>
       <a href="updates.html"
-   data-page="updates"
-   class="nav-icon-link"
-   aria-label="What's New"
-   title="What's New">🔔</a>
+         data-page="updates"
+         class="nav-icon-link"
+         aria-label="What's New"
+         title="What's New">🔔</a>
     </nav>
 
     <div class="nav-utilities" aria-label="Quick settings">
@@ -108,7 +99,6 @@
          class="utility-button"
          aria-label="About AGP STUDIOS"
          title="About">ⓘ</a>
-
       <a href="settings.html" data-page="settings"
          class="utility-button"
          aria-label="Settings"
@@ -120,7 +110,6 @@
             aria-label="Toggle navigation">
       Menu ☰
     </button>
-
   </div>
 </header>
 
@@ -137,30 +126,36 @@
   <section class="section wrap" style="padding-top:15px">
     <div class="updates-list">
 
-      <!--
-      ADD NEW UPDATES HERE.
-
-      Example:
-
       <article class="update-card">
         <div class="update-meta">
-          <span class="update-version">v1.0.1</span>
-          <span class="update-type">Feature</span>
-          <time datetime="2026-12-09">9 December 2026</time>
+          <span class="update-version">v1.0.0</span>
+          <span class="update-type">Release</span>
+          <time datetime="2026-12-10">10 December 2026</time>
         </div>
-        <h2>Update title</h2>
-        <p>Describe what changed.</p>
-        <ul>
-          <li>First improvement</li>
-          <li>Second improvement</li>
-        </ul>
-      </article>
-      -->
 
-      <div class="updates-empty">
-        <h3>No updates published yet.</h3>
-        <p>Check back here for the latest from AGP STUDIOS.</p>
-      </div>
+        <h2>AGP STUDIOS Website — Initial Release</h2>
+
+        <p>
+          The official AGP STUDIOS website is now publicly released!
+          Explore AGP's music, games, software and community in one place.
+        </p>
+
+        <ul>
+          <li>Multi-page AGP STUDIOS website.</li>
+          <li>Music, Games, Software and Community sections.</li>
+          <li>Responsive design with dark and light themes.</li>
+          <li>Playable music library.</li>
+          <li>Social media links and project showcases.</li>
+          <li>Published using GitHub Pages.</li>
+        </ul>
+
+        <p>
+          <a href="https://github.com/agp-studios/agp-studios.github.io/releases/tag/v1.0.0"
+             target="_blank" rel="noopener">
+            View GitHub Release ↗
+          </a>
+        </p>
+      </article>
 
     </div>
   </section>
@@ -168,10 +163,8 @@
 
 <footer class="site-footer">
   <div class="wrap">
-
     <div class="footer-main">
 
-      <!-- BRAND -->
       <div class="footer-brand">
         <strong>AGP STUDIOS</strong>
         <p>
@@ -184,7 +177,6 @@
         </span>
       </div>
 
-      <!-- MUSIC -->
       <div class="footer-column">
         <h3>🎵 Music</h3>
         <a href="https://www.youtube.com/@AGP_BHARAT_OFFICIAL" target="_blank" rel="noopener">YouTube</a>
@@ -194,7 +186,6 @@
         <a href="https://scratch.mit.edu/projects/1334505639" target="_blank" rel="noopener">Scratch Player</a>
       </div>
 
-      <!-- GAMES & PROJECTS -->
       <div class="footer-column">
         <h3>🎮 Games & Projects</h3>
         <a href="https://www.youtube.com/@AGP_STUDIOS_YT" target="_blank" rel="noopener">AGP Games YouTube</a>
@@ -203,7 +194,6 @@
         <a href="https://github.com/agp-studios/Frame-OS" target="_blank" rel="noopener">Frame OS</a>
       </div>
 
-      <!-- SOCIAL -->
       <div class="footer-column">
         <h3>🌐 Social Media</h3>
         <a href="https://www.facebook.com/AGP.co/" target="_blank" rel="noopener">Facebook</a>
@@ -215,7 +205,6 @@
         <a href="https://t.me/AGP_STUDIOS" target="_blank" rel="noopener">Telegram</a>
       </div>
 
-      <!-- COMMUNITY -->
       <div class="footer-column">
         <h3>💬 Communities</h3>
         <a href="https://discord.com/invite/eGPRJwZ9na" target="_blank" rel="noopener">AGP STUDIOS Discord</a>
@@ -227,9 +216,9 @@
     <div class="footer-bottom">
       <span>© <span data-year></span> AGP. All rights reserved.</span>
       <span>Made with ❤️ by AGP</span>
+      <a href="updates.html">🔔 What's New</a>
       <a href="https://linktr.ee/AGP_STUDIOS" target="_blank" rel="noopener">All AGP Links ↗</a>
     </div>
-
   </div>
 </footer>
 
