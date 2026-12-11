@@ -35,23 +35,19 @@ document.querySelectorAll('[data-year]').forEach(el => {
   el.textContent = new Date().getFullYear();
 });
 
+
 /* =========================================
-   GLOBAL THEME SYSTEM
-   System → Light → Dark → System
+   AGP STUDIOS — DEVICE THEME + MANUAL TOGGLE
 ========================================= */
 
 const THEME_KEY = 'agp-studios-theme';
 
-const themes = ['system', 'light', 'dark'];
-
 const themeIcons = {
-  system: '◐',
   light: '☀',
   dark: '☾'
 };
 
 const themeNames = {
-  system: 'System',
   light: 'Light',
   dark: 'Dark'
 };
@@ -66,18 +62,28 @@ const mediaQuery = window.matchMedia(
   '(prefers-color-scheme: light)'
 );
 
-let currentTheme = 'system';
+/* null means automatically follow the device */
+let currentTheme = null;
 
 /* LOAD SAVED PREFERENCE */
 
 try {
   const savedTheme = localStorage.getItem(THEME_KEY);
 
-  if (themes.includes(savedTheme)) {
+  if (savedTheme === 'light' || savedTheme === 'dark') {
     currentTheme = savedTheme;
+  } else if (savedTheme === 'system') {
+    localStorage.removeItem(THEME_KEY);
   }
 } catch (error) {
   console.warn('AGP theme preference could not be loaded.');
+}
+
+/* GET ACTIVE THEME */
+
+function getEffectiveTheme() {
+  return currentTheme ||
+    (mediaQuery.matches ? 'light' : 'dark');
 }
 
 /* APPLY THEME */
@@ -85,25 +91,24 @@ try {
 function applyTheme() {
   const root = document.documentElement;
 
-  if (currentTheme === 'system') {
+  if (currentTheme === null) {
     root.removeAttribute('data-theme');
   } else {
     root.setAttribute('data-theme', currentTheme);
   }
 
-  const effectiveTheme =
-    currentTheme === 'system'
-      ? (mediaQuery.matches ? 'light' : 'dark')
-      : currentTheme;
+  const effectiveTheme = getEffectiveTheme();
+
+  const nextTheme =
+    effectiveTheme === 'light' ? 'dark' : 'light';
 
   themeButton.textContent = themeIcons[effectiveTheme];
 
-  themeButton.title =
-    `Theme: ${themeNames[currentTheme]} (click to change)`;
+  themeButton.title = `Switch to ${themeNames[nextTheme]} theme`;
 
   themeButton.setAttribute(
     'aria-label',
-    `Current theme: ${themeNames[currentTheme]}. Click to switch theme.`
+    `Current theme: ${themeNames[effectiveTheme]}. Click to switch to ${themeNames[nextTheme]}.`
   );
 
   /* Update browser theme color */
@@ -128,14 +133,13 @@ function saveTheme() {
   }
 }
 
-/* CYCLE THROUGH THEMES */
+/* TOGGLE BETWEEN LIGHT AND DARK */
 
 themeButton.addEventListener('click', () => {
-  const currentIndex = themes.indexOf(currentTheme);
+  const effectiveTheme = getEffectiveTheme();
 
-  currentTheme = themes[
-    (currentIndex + 1) % themes.length
-  ];
+  currentTheme =
+    effectiveTheme === 'light' ? 'dark' : 'light';
 
   saveTheme();
   applyTheme();
@@ -149,10 +153,10 @@ if (navUtilities) {
   navUtilities.appendChild(themeButton);
 }
 
-/* FOLLOW SYSTEM CHANGES AUTOMATICALLY */
+/* FOLLOW DEVICE THEME CHANGES */
 
 function handleSystemThemeChange() {
-  if (currentTheme === 'system') {
+  if (currentTheme === null) {
     applyTheme();
   }
 }
@@ -170,9 +174,6 @@ if (mediaQuery.addEventListener) {
 
 applyTheme();
 
-/* =========================================
-   AGP STUDIOS — GLOBAL WEBSITE SEARCH
-========================================= */
 
 /* =========================================
    AGP STUDIOS — GLOBAL WEBSITE SEARCH

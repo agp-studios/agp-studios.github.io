@@ -175,12 +175,12 @@
         <div class="setting-row">
           <label for="themeSetting">Website theme</label>
           <select class="setting-control" id="themeSetting">
-            <option value="system">System</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
+  <option value="device">Device (Automatic)</option>
+  <option value="light">Light</option>
+  <option value="dark">Dark</option>
+</select>
         </div>
-        <p class="settings-note">System follows your device's appearance setting.</p>
+        <p class="settings-note">Automatically follows your device's light or dark appearance.</p>
       </div>
 
       <div class="settings-card">
@@ -314,21 +314,38 @@
   const status = document.getElementById('settingsStatus');
   const metaTheme = document.querySelector('meta[name="theme-color"]');
 
-  function applyTheme(value) {
-    if (value === 'system') {
-      document.documentElement.removeAttribute('data-theme');
-    } else {
-      document.documentElement.setAttribute('data-theme', value);
-    }
+  
+function applyTheme(value) {
+  const root = document.documentElement;
 
-    if (metaTheme) {
-      const isLight = value === 'light' ||
-        (value === 'system' && window.matchMedia('(prefers-color-scheme: light)').matches);
-      metaTheme.content = isLight ? '#f6f4fb' : '#090711';
-    }
+  if (value === 'device') {
+    root.removeAttribute('data-theme');
+  } else {
+    root.setAttribute('data-theme', value);
   }
 
-  theme.value = localStorage.getItem(themeKey) || 'system';
+  // Keep the main navigation theme toggle in sync
+  if (typeof currentTheme !== 'undefined') {
+    currentTheme = value === 'device' ? null : value;
+  }
+
+  if (metaTheme) {
+    const isLight =
+      value === 'light' ||
+      (value === 'device' &&
+        window.matchMedia('(prefers-color-scheme: light)').matches);
+
+    metaTheme.content = isLight ? '#f6f4fb' : '#090711';
+  }
+}
+
+
+  const savedTheme = localStorage.getItem(themeKey);
+
+theme.value =
+  savedTheme === 'light' || savedTheme === 'dark'
+    ? savedTheme
+    : 'device';
   motion.value = localStorage.getItem(motionKey) || 'full';
   volume.value = localStorage.getItem(volumeKey) || '70';
   volumeValue.textContent = volume.value;
@@ -337,11 +354,15 @@
   document.documentElement.setAttribute('data-motion', motion.value);
 
   theme.addEventListener('change', () => {
+  if (theme.value === 'device') {
+    localStorage.removeItem(themeKey);
+  } else {
     localStorage.setItem(themeKey, theme.value);
-    applyTheme(theme.value);
-    status.textContent = 'Theme preference saved.';
-  });
+  }
 
+  applyTheme(theme.value);
+  status.textContent = 'Theme preference saved.';
+});
   motion.addEventListener('change', () => {
     localStorage.setItem(motionKey, motion.value);
     document.documentElement.setAttribute('data-motion', motion.value);
@@ -359,12 +380,12 @@
     localStorage.removeItem(motionKey);
     localStorage.removeItem(volumeKey);
 
-    theme.value = 'system';
+    theme.value = 'device';
     motion.value = 'full';
     volume.value = '70';
     volumeValue.textContent = '70';
 
-    applyTheme('system');
+    applyTheme('device');
     document.documentElement.setAttribute('data-motion', 'full');
     status.textContent = 'Preferences reset to defaults.';
   });
