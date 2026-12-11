@@ -1081,11 +1081,12 @@ h3 {
 }
 
 
+
 @media(max-width:800px) {
   .nav {
-  gap: 8px;
-  min-height: 62px;
-}
+    gap: 8px;
+    min-height: 62px;
+  }
 
   .brand {
     flex: 0 1 auto;
@@ -1095,10 +1096,10 @@ h3 {
   }
 
   .brand img {
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-}
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
 
   .brand span {
     font-size: .88rem;
@@ -1112,28 +1113,37 @@ h3 {
     padding: 3px;
   }
 
+  /* Hide the old mobile menu button */
   .menu-btn {
-  display: block;
-  flex-shrink: 0;
-  padding: 7px 9px;
-  white-space: nowrap;
-}
-
-  .nav-links {
     display: none;
-    position: absolute;
-    top: 76px;
-    left: 15px;
-    right: 15px;
-    z-index: 5;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-    padding: 12px;
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    background: var(--nav-bg);
+  }
+
+  /* Fixed bottom navigation pill */
+  .nav-links {
+    display: flex;
+    position: fixed;
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 200;
     transform: none;
+
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    gap: 2px;
+
+    width: auto;
+    padding: 8px 5px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
+
+    overflow-x: auto;
   }
 
   .nav-links.open {
@@ -1141,8 +1151,23 @@ h3 {
   }
 
   .nav-links a {
-    padding: 12px 16px;
-    border-radius: 12px;
+    flex: 1 0 auto;
+    padding: 10px 7px;
+    border-radius: 999px;
+    text-align: center;
+    white-space: nowrap;
+    font-size: .72rem;
+  }
+
+  .nav-links .nav-icon-link {
+    flex: 0 0 auto;
+    min-width: 34px;
+    padding: 10px;
+  }
+
+  /* Keep page content above the bottom pill */
+  body {
+    padding-bottom: calc(85px + env(safe-area-inset-bottom));
   }
 
   .utility-button,
@@ -1229,6 +1254,7 @@ h3 {
     margin: 0 auto 20px;
   }
 }
+
 
 @media(max-width:600px) {
   .footer-main {
@@ -1370,4 +1396,29 @@ h3 {
   width: 100%;
   text-align: center;
 }
+}
+@media (max-width: 800px) {
+  .site-header {
+    overflow: visible;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  /* Keep your existing .nav-links rules here */
+}
+  
+/* Desktop: preserve original header appearance */
+.site-header {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+
+/* Mobile header fix */
+@media (max-width: 800px) {
+  .site-header {
+    overflow: visible;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
