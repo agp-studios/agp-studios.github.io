@@ -1538,3 +1538,68 @@ h3 {
     color: #6035a8;
   }
 }
+
+/* =================================
+   AGP ANIMATED VIDEO BACKGROUND
+================================= */
+
+.background-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  pointer-events: none;
+  filter: blur(5px);
+  transform: scale(1.03);
+  opacity: 0.55;
+}
+
+/* Background video theme switching */
+.dark-background {
+  display: block;
+}
+
+.light-background {
+  display: none;
+}
+
+html[data-theme="light"] .dark-background {
+  display: none;
+}
+
+html[data-theme="light"] .light-background {
+  display: block;
+}
+
+/* Dark overlay */
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(9, 7, 17, 0.48);
+}
+
+/* Light mode overlay */
+html[data-theme="light"] body::before {
+  background: transparent;
+}
+
+/* Light background video - full visibility */
+body[data-theme="light"] .light-background {
+  opacity: 1 !important;
+  filter: blur(5px) !important;
+}
+/* Brighter light-mode background */
+html[data-theme="light"] .light-background {
+  opacity:1 !important;
+  filter: brightness(1.50) blur(3px) !important;
+}
