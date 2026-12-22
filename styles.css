@@ -119,20 +119,26 @@ img {
   border-radius: 50px;
 }
 
+.nav-links {
+  isolation: isolate;
+}
+
 .nav-links a {
+  position: relative;
+  z-index: 1;
   padding: 10px 15px;
   border-radius: 30px;
   color: var(--muted);
   font-size: .85rem;
   font-weight: 600;
   white-space: nowrap;
-  transition: .2s ease;
+  transition: color .3s ease;
 }
 
 .nav-links a:hover,
 .nav-links a[aria-current="page"] {
   color: var(--text);
-  background: var(--hover-bg);
+  background: transparent;
 }
 
 .nav-utilities {
@@ -1602,4 +1608,56 @@ body[data-theme="light"] .light-background {
 html[data-theme="light"] .light-background {
   opacity:1 !important;
   filter: brightness(1.50) blur(3px) !important;
+}
+/* AGP STUDIOS — SMOOTH NAVIGATION PILL */
+
+.nav-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  opacity: 1;
+
+  border-radius: 30px;
+  background: rgba(101, 66, 171, 0.3);
+
+  pointer-events: none;
+  will-change: transform, width, opacity;
+
+  transition:
+    transform 420ms cubic-bezier(.22, 1, .36, 1),
+    width 420ms cubic-bezier(.22, 1, .36, 1),
+    height 300ms ease,
+    opacity 180ms ease;
+}
+
+/* =========================================
+   AGP STUDIOS — NATIVE PAGE TRANSITIONS
+========================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: agp-page-exit 180ms ease both;
+  }
+
+  ::view-transition-new(root) {
+    animation: agp-page-enter 260ms ease both;
+  }
+}
+
+@keyframes agp-page-exit {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes agp-page-enter {
+  from {
+    opacity: 0;
+  }
 }

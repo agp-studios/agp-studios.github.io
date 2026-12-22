@@ -366,3 +366,188 @@ document.addEventListener('keydown', event => {
     closeSearch();
   }
 });
+
+/* =========================================
+   AGP STUDIOS — SMART NAVIGATION PILL
+========================================= */
+
+const navLinks = document.querySelector('.nav-links');
+
+if (navLinks) {
+  const indicator = document.createElement('span');
+  indicator.className = 'nav-indicator';
+  navLinks.appendChild(indicator);
+
+  const transitionKey = 'agp-nav-transition';
+  const previousKey = 'agp-nav-previous-page';
+  const lastMainKey = 'agp-nav-last-main-page';
+
+  let transitionType = null;
+  let previousPage = null;
+  let lastMainPage = null;
+
+  try {
+    transitionType = sessionStorage.getItem(transitionKey);
+    previousPage = sessionStorage.getItem(previousKey);
+    lastMainPage = sessionStorage.getItem(lastMainKey);
+
+    sessionStorage.removeItem(transitionKey);
+    sessionStorage.removeItem(previousKey);
+  } catch (error) {
+    // Navigation works even when session storage is unavailable.
+  }
+
+  const activeLink = navLinks.querySelector(
+    'a[aria-current="page"]'
+  );
+
+  const allMainLinks = [
+    ...navLinks.querySelectorAll('a[data-page]')
+  ];
+
+  const previousLink = allMainLinks.find(
+    link => link.dataset.page === previousPage
+  );
+
+  function positionIndicator(link) {
+  const navRect = navLinks.getBoundingClientRect();
+  const linkRect = link.getBoundingClientRect();
+
+  const x = linkRect.left - navRect.left - navLinks.clientLeft;
+  const y = linkRect.top - navRect.top - navLinks.clientTop;
+
+  indicator.style.transform =
+    `translate3d(${x}px, ${y}px, 0)`;
+
+  indicator.style.width = `${linkRect.width}px`;
+  indicator.style.height = `${linkRect.height}px`;
+}
+
+  function enableAnimation(callback) {
+    requestAnimationFrame(() => {
+      indicator.style.transition = '';
+      requestAnimationFrame(callback);
+    });
+  }
+
+  if (activeLink) {
+    try {
+      sessionStorage.setItem(
+        lastMainKey,
+        activeLink.dataset.page
+      );
+    } catch (error) {}
+
+    if (
+      transitionType === 'slide' &&
+      previousLink &&
+      previousLink !== activeLink
+    ) {
+      indicator.style.transition = 'none';
+      positionIndicator(previousLink);
+
+      void indicator.offsetWidth;
+
+      enableAnimation(() => {
+        positionIndicator(activeLink);
+      });
+
+    } else if (transitionType === 'fade-in') {
+  indicator.style.transition = 'none';
+  indicator.style.opacity = '0';
+
+  const showIndicator = () => {
+    positionIndicator(activeLink);
+    void indicator.offsetWidth;
+
+    enableAnimation(() => {
+      indicator.style.opacity = '1';
+    });
+  };
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(showIndicator);
+  } else {
+    showIndicator();
+  }
+
+    } else {
+      indicator.style.transition = 'none';
+      positionIndicator(activeLink);
+      indicator.style.opacity = '1';
+
+      void indicator.offsetWidth;
+
+      indicator.style.transition = '';
+    }
+
+  } else {
+    const fadeLink = previousLink ||
+      allMainLinks.find(link =>
+        link.dataset.page === lastMainPage
+      );
+
+    if (transitionType === 'fade-out' && fadeLink) {
+      indicator.style.transition = 'none';
+      positionIndicator(fadeLink);
+      indicator.style.opacity = '1';
+
+      void indicator.offsetWidth;
+
+      enableAnimation(() => {
+        indicator.style.opacity = '0';
+      });
+    } else {
+      indicator.style.opacity = '0';
+    }
+  }
+
+  /* Main navigation clicks */
+
+  allMainLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      try {
+        if (activeLink) {
+          sessionStorage.setItem(
+            previousKey,
+            activeLink.dataset.page
+          );
+          sessionStorage.setItem(transitionKey, 'slide');
+        } else {
+          sessionStorage.setItem(transitionKey, 'fade-in');
+        }
+      } catch (error) {}
+    });
+  });
+
+  /* About and Settings clicks */
+
+  document.querySelectorAll(
+    '.nav-utilities a[data-page]'
+  ).forEach(link => {
+    link.addEventListener('click', () => {
+      try {
+        if (activeLink) {
+          sessionStorage.setItem(
+            previousKey,
+            activeLink.dataset.page
+          );
+          sessionStorage.setItem(transitionKey, 'fade-out');
+        } else {
+          sessionStorage.setItem(transitionKey, 'hidden');
+        }
+      } catch (error) {}
+    });
+  });
+
+  /* Keep alignment after resizing */
+
+  window.addEventListener('resize', () => {
+    if (activeLink) {
+      indicator.style.transition = 'none';
+      positionIndicator(activeLink);
+      void indicator.offsetWidth;
+      indicator.style.transition = '';
+    }
+  });
+}
