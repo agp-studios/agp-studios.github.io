@@ -239,38 +239,33 @@ if (navUtilities) {
   );
 }
 
-/* CREATE SEARCH WINDOW */
 
-const searchOverlay = document.createElement('div');
+/* CREATE EXPANDING SEARCH */
 
-searchOverlay.className = 'search-overlay';
-searchOverlay.setAttribute('aria-hidden', 'true');
+const searchBox = document.createElement('div');
+searchBox.className = 'search-box';
 
-searchOverlay.innerHTML = `
-  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Website search">
-    <div class="search-header">
-      <h2>Search AGP STUDIOS</h2>
-      <button type="button" class="search-close" aria-label="Close search">×</button>
-    </div>
-
-    <input
-      type="search"
-      class="search-input"
-      placeholder="Search music, games, software..."
-      autocomplete="off"
-    >
-
-    <div class="search-results"></div>
-  </div>
+searchBox.innerHTML = `
+  <input
+    type="search"
+    class="search-input"
+    placeholder="Search AGP STUDIOS..."
+    autocomplete="off"
+    aria-label="Search website"
+  >
 `;
 
-document.body.appendChild(searchOverlay);
+const searchResults = document.createElement('div');
+searchResults.className = 'search-results';
+
+if (navUtilities) {
+  navUtilities.insertBefore(searchBox, searchButton.nextSibling);
+  navUtilities.appendChild(searchResults);
+}
 
 /* GET SEARCH ELEMENTS */
 
-const searchClose = searchOverlay.querySelector('.search-close');
-const searchInput = searchOverlay.querySelector('.search-input');
-const searchResults = searchOverlay.querySelector('.search-results');
+const searchInput = searchBox.querySelector('.search-input');
 
 /* SEARCH WEBSITE PAGES */
 
@@ -322,30 +317,48 @@ function displaySearchResults(query) {
 /* OPEN AND CLOSE SEARCH */
 
 function openSearch() {
-  searchOverlay.classList.add('active');
-  searchOverlay.setAttribute('aria-hidden', 'false');
-  searchInput.value = '';
-  displaySearchResults('');
-  searchInput.focus();
+  navUtilities.classList.add('search-expanded');
+  searchButton.setAttribute('aria-expanded', 'true');
+
+  displaySearchResults(searchInput.value);
+
+  setTimeout(() => searchInput.focus(), 250);
 }
 
 function closeSearch() {
-  searchOverlay.classList.remove('active');
-  searchOverlay.setAttribute('aria-hidden', 'true');
-  searchButton.focus();
+  navUtilities.classList.remove('search-expanded');
+  searchButton.setAttribute('aria-expanded', 'false');
+
+  searchInput.value = '';
+  searchResults.replaceChildren();
 }
 
-searchButton.addEventListener('click', openSearch);
-searchClose.addEventListener('click', closeSearch);
+searchButton.setAttribute('aria-expanded', 'false');
 
-searchOverlay.addEventListener('click', event => {
-  if (event.target === searchOverlay) {
+searchButton.addEventListener('click', () => {
+  if (navUtilities.classList.contains('search-expanded')) {
     closeSearch();
+  } else {
+    openSearch();
   }
 });
 
+/* LIVE SEARCH */
+
 searchInput.addEventListener('input', () => {
   displaySearchResults(searchInput.value);
+});
+
+/* CLOSE WHEN CLICKING OUTSIDE */
+
+document.addEventListener('click', event => {
+  if (
+    navUtilities &&
+    !navUtilities.contains(event.target) &&
+    navUtilities.classList.contains('search-expanded')
+  ) {
+    closeSearch();
+  }
 });
 
 /* KEYBOARD SHORTCUTS */
@@ -356,16 +369,23 @@ document.addEventListener('keydown', event => {
     event.key.toLowerCase() === 'k'
   ) {
     event.preventDefault();
-    openSearch();
+
+    if (!navUtilities.classList.contains('search-expanded')) {
+      openSearch();
+    } else {
+      searchInput.focus();
+    }
   }
 
   if (
-    event.key === 'Escape' &&
-    searchOverlay.classList.contains('active')
-  ) {
-    closeSearch();
-  }
+  event.key === 'Escape' &&
+  navUtilities.classList.contains('search-expanded')
+) {
+  closeSearch();
+  searchButton.focus();
+}
 });
+
 
 /* =========================================
    AGP STUDIOS — SMART NAVIGATION PILL
@@ -550,4 +570,68 @@ if (navLinks) {
       indicator.style.transition = '';
     }
   });
+}
+
+
+/* AGP STUDIOS — ONE-TIME STARTUP SCREEN */
+
+const agpIntro = document.getElementById('agpIntro');
+
+if (agpIntro) {
+  const introPlayed = localStorage.getItem('agpIntroPlayedV2');
+
+  if (introPlayed) {
+    agpIntro.remove();
+  } else {
+    const startIntro = () => {
+      setTimeout(() => {
+        const rings = agpIntro.querySelectorAll('.agp-ring');
+
+        // Gradually slow down all ring animations
+        const animations = [];
+
+        rings.forEach(ring => {
+          ring.getAnimations().forEach(animation => {
+            animations.push(animation);
+          });
+        });
+
+        const duration = 1800;
+        const startTime = performance.now();
+
+        function slowRings(now) {
+          const progress = Math.min(
+            (now - startTime) / duration,
+            1
+          );
+
+          const speed = 1 - (progress * 0.85);
+
+          animations.forEach(animation => {
+            animation.playbackRate = speed;
+          });
+
+          if (progress < 1) {
+            requestAnimationFrame(slowRings);
+          } else {
+            localStorage.setItem('agpIntroPlayedV2', 'true');
+            agpIntro.classList.add('hide');
+
+            setTimeout(() => {
+              agpIntro.remove();
+            }, 850);
+          }
+        }
+
+        requestAnimationFrame(slowRings);
+
+      }, 4500);
+    };
+
+    if (document.readyState === 'complete') {
+      startIntro();
+    } else {
+      window.addEventListener('load', startIntro, { once: true });
+    }
+  }
 }
